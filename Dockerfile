@@ -1,4 +1,4 @@
-FROM Python314
+FROM Python:3.14
 WORKDIR /app
 COPY app.py .
 CMD ["python", "app.py"]
