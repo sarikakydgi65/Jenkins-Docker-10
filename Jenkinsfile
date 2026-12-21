@@ -1,9 +1,8 @@
-
 pipeline {
     agent any
 
     environment {
-        REGISTRY = "localhost:5000"
+        REGISTRY = "host.docker.internal:5000"
         IMAGE_NAME = "abh-app"
     }
 
@@ -16,21 +15,19 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-            
-                   bat '"C:\\Python314\\python.exe" app.py'
- 
+                bat '"C:\\Python314\\python.exe" app.py'
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                sh "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
+                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                sh "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
             }
         }
     }
