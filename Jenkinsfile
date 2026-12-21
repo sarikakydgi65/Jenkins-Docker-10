@@ -1,40 +1,42 @@
 pipeline {
-    agent any
+agent any
 
-    environment {
-        REGISTRY = "host.docker.internal:5000"
-        IMAGE_NAME = "abh-app"
-    }
+environment {
+    REGISTRY = "localhost:5000"
+    IMAGE_NAME = "abh-app"
+    DOCKER = "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe"
+}
 
-    stages {
-        stage('1. Checkout Code') {
-            steps {
-                checkout scm
-            }
-        }
-
-        stage('2. Application Build & Test') {
-            steps {
-                bat '"C:\\Python314\\python.exe" app.py'
-            }
-        }
-
-        stage('3. Build & Tag Docker Image') {
-            steps {
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
-            }
-        }
-
-        stage('4. Push Image to Registry') {
-            steps {
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-            }
+stages {
+    stage('1. Checkout Code') {
+        steps {
+            checkout scm
         }
     }
 
-    post {
-        success {
-            echo "Pipeline succeeded!"
+    stage('2. Application Build & Test') {
+        steps {
+            bat '"C:\\Python314\\python.exe" app.py'
         }
     }
+
+    stage('3. Build & Tag Docker Image') {
+        steps {
+            bat "\"${DOCKER}\" build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
+        }
+    }
+
+    stage('4. Push Image to Registry') {
+        steps {
+            bat "\"${DOCKER}\" push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+        }
+    }
+}
+
+post {
+    success {
+        echo "Pipeline succeeded! Docker image pushed successfully."
+    }
+}
+
 }
