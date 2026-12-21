@@ -15,7 +15,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat '"C:\Program Files\Docker\Docker\resources\bin" app.py'
+                bat '"C:/Program Files/Docker/Docker/resources/bin" app.py'
             }
         }
 
