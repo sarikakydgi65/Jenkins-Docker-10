@@ -1,0 +1,57 @@
+# Jenkins + Docker Pipeline Lab
+
+## 1. Check Docker
+docker --version
+docker ps
+
+## 2. Start Local Docker Registry
+docker start local-registry
+
+## 3. Jenkins Container
+docker start vvce-jenkins
+
+## 4. Check Jenkins Docker Connection
+docker exec -u root vvce-jenkins chmod 666 /var/run/docker.sock
+docker exec vvce-jenkins docker ps
+
+## 5. Check Python
+C:\Python314\python.exe app.py
+
+## 6. Build Docker Image
+docker build -t localhost:5000/abh-app:1 .
+
+## 7. Push Docker Image
+docker push localhost:5000/abh-app:1
+
+## 8. Check Registry
+Open in browser:
+http://localhost:5000/v2/abh-app/tags/list
+
+## 9. Pull Docker Image
+docker pull localhost:5000/abh-app:1
+
+## 10. Check Images
+docker images
+
+## 11. Run Docker Container
+docker run -d --name abh-container localhost:5000/abh-app:1
+
+## 12. Stop Container
+docker stop abh-container
+
+## 13. Remove Container
+docker rm abh-container
+
+## 14. Jenkins URL
+http://localhost:8085
+
+## 15. Jenkins Data Backup
+Jenkins volume: jenkins_home
+
+Do not delete the jenkins_home volume.
+
+## Project Files
+- app.py
+- Dockerfile
+- Jenkinsfile
+- Commands.txt
